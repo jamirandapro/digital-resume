@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angel Miranda | Senior Software Engineer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link rel="icon" href="/favicon.ico" type="image/x-icon">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-white relative overflow-x-hidden">
+
+    <!-- Pattern Background Glow -->
+    <div class="fixed inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none -z-10"></div>
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-tr from-cyan-500/10 to-blue-600/10 blur-[120px] pointer-events-none -z-10 rounded-full"></div>
+
+    <!-- Header / Navbar Floating -->
+    <header class="sticky top-4 z-50 max-w-5xl mx-auto px-4">
+        <div class="bg-slate-900/70 backdrop-blur-xl border border-slate-800/80 rounded-2xl px-6 py-3.5 flex justify-between items-center shadow-2xl shadow-cyan-950/20">
+            <a href="#" class="text-xl font-black tracking-wider text-white hover:text-cyan-400 transition flex items-center gap-1.5 group">
+                <span class="bg-cyan-500 text-slate-950 px-2 py-0.5 rounded-lg text-sm font-extrabold group-hover:bg-cyan-400 transition">Angel</span>
+                <span class="text-slate-200">Miranda</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-semibold text-slate-400">
+                <a href="#about" class="hover:text-cyan-400 transition" id="nav-about">Sobre mí</a>
+                <a href="#skills" class="hover:text-cyan-400 transition" id="nav-skills">Habilidades</a>
+                <a href="#experience" class="hover:text-cyan-400 transition" id="nav-experience">Experiencia</a>
+                <a href="#education" class="hover:text-cyan-400 transition" id="nav-education">Educación</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button id="lang-toggle" onclick="toggleLanguage()" class="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700/80 text-cyan-400 px-3.5 py-1.5 rounded-xl border border-slate-700/60 text-xs font-bold tracking-wider transition shadow-sm hover:border-cyan-500/40">
+                    <i class="fa-solid fa-globe text-xs"></i>
+                    <span id="lang-text">EN</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Wrapper -->
+    <main class="max-w-5xl mx-auto px-6 pt-12 pb-24 space-y-20">
+
+        <!-- Hero / Profile Section -->
+        <section id="about" class="flex flex-col md:flex-row items-center gap-10 md:gap-14 pt-6">
+            <!-- Profile Avatar with Animated Glow -->
+            <div class="relative group shrink-0">
+                <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 rounded-full blur-md opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
+                <img id="profile-img" src="" alt="Angel Miranda" class="relative w-44 h-44 md:w-52 md:h-52 rounded-full object-cover border-2 border-slate-800 shadow-2xl bg-slate-900">
+            </div>
+            
+            <div class="flex-1 text-center md:text-left space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span id="profile-status">Disponible para proyectos</span>
+                </div>
+                
+                <h1 id="profile-name" class="text-4xl sm:text-5xl font-black text-white tracking-tight"></h1>
+                <p id="profile-title" class="text-xl md:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"></p>
+                <p id="profile-summary" class="text-slate-400 leading-relaxed text-sm sm:text-base font-normal max-w-2xl"></p>
+
+                <!-- Contact Pills -->
+                <div id="profile-contact" class="flex flex-wrap justify-center md:justify-start gap-2.5 pt-2"></div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="space-y-6">
+            <div class="flex items-center gap-3">
+                <div class="h-8 w-1 bg-cyan-500 rounded-full"></div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight" id="lbl-skills">Habilidades Técnicas</h2>
+            </div>
+
+            <div id="container-skills" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="space-y-8">
+            <div class="flex items-center gap-3">
+                <div class="h-8 w-1 bg-cyan-500 rounded-full"></div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight" id="lbl-experience">Experiencia Laboral</h2>
+            </div>
+
+            <div id="container-experience" class="space-y-6 relative border-l-2 border-slate-800/80 ml-3 sm:ml-4 pl-6 sm:pl-8"></div>
+        </section>
+
+        <!-- Education & Languages Grid -->
+        <section id="education" class="grid md:grid-cols-2 gap-10 pt-4">
+            <!-- Education Column -->
+            <div class="space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="h-8 w-1 bg-cyan-500 rounded-full"></div>
+                    <h2 class="text-2xl font-extrabold text-white tracking-tight" id="lbl-education">Educación</h2>
+                </div>
+                <div id="container-education" class="space-y-4"></div>
+            </div>
+
+            <!-- Languages Column -->
+            <div class="space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="h-8 w-1 bg-cyan-500 rounded-full"></div>
+                    <h2 class="text-2xl font-extrabold text-white tracking-tight" id="lbl-languages">Idiomas</h2>
+                </div>
+                <div id="container-languages" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Minimal -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/80 backdrop-blur-md py-8 text-center text-xs text-slate-500">
+        <p>&copy; Angel Miranda &bull; Digital Portfolio</p>
+    </footer>
+
+    <!-- SCRIPT CENTRAL DE DATOS Y RENDERIZADO DINÁMICO -->
+    <script>
+        // OBJETO DE DATOS PROFESIONAL
+        const resumeData = {
+            profile: {
+                name: "Angel Miranda",
+                image: "./profile.jpg",
+                location: "Madrid, España",
+                email: "jamiranda.pro@gmail.com",
+                phone: "+34 624516766",
+                linkedin: "https://www.linkedin.com/in/jamirandapro/",
+                status: {
+                    es: "Senior Software Engineer",
+                    en: "Senior Software Engineer"
+                },
+                title: {
+                    es: "Ingeniero en Sistemas",
+                    en: "Systems Engineer"
+                },
+                summary: {
+                    es: "Ingeniero de Sistemas orientado a resultados con extensa trayectoria superando desafíos técnicos críticos en el sector bancario y software empresarial. Especializado en arquitectura de microservicios, integración de APIs y desarrollo Full Stack de alto rendimiento.",
+                    en: "Results-oriented Systems Engineer with a proven track record of solving complex technical challenges in banking and enterprise software. Specialized in microservices architecture, API integrations, and high-performance Full Stack development."
+                }
+            },
+            skills: [
+                { name: "Next.js / React / Redux", category: "Frontend" },
+                { name: "Angular", category: "Frontend" },
+                { name: "Node.js / Meteor.js", category: "Backend" },
+                { name: "C# / ASP.NET MVC", category: "Backend" },
+                { name: "Java", category: "Backend" },
+                { name: "REST API / WSDL", category: "Architecture" },
+                { name: "MongoDB / SQL Server", category: "Database" },
+                { name: "AS400 DB2 & RPG Free", category: "Legacy/Core" },
+                { name: "Laravel 12 / Filament 5", category: "Full Stack" },
+                { name: "TDD / DDD / S.O.L.I.D", category: "Practices" },
+                { name: "AWS / GitHub / DevOps", category: "Cloud & Ops" },
+                { name: "Genexus EV2, EV3, 15, 16", category: "Frameworks" }
+            ],
+            experience: [
+                {
+                    role: { es: "Senior Developer", en: "Senior Developer" },
+                    company: "BANCO LAFISE",
+                    date: "16/08/2021 - 15/12/2025",
+                    location: "Tegucigalpa, Honduras",
+                    bullets: {
+                        es: [
+                            "Mantenimiento y desarrollo para la herramienta SOFIA en el sistema transaccional de efectivo.",
+                            "Diagnóstico y resolución de incidencias en producción para la plataforma de banca por internet.",
+                            "Diseño y despliegue de APIs regionales para la interoperabilidad de sistemas core e internos.",
+                            "Implementación de pipelines de CI/CD e integración continua utilizando Azure DevOps.",
+                            "Optimización y creación de procedimientos almacenados para el núcleo bancario."
+                        ],
+                        en: [
+                            "Maintained and developed core components for the SOFIA transactional cash system.",
+                            "Diagnosed and resolved critical production bugs for the online banking platform.",
+                            "Designed and deployed regional APIs for internal systems interoperability.",
+                            "Implemented CI/CD pipelines and version control workflows using Azure DevOps.",
+                            "Optimized and created complex stored procedures for core banking databases."
+                        ]
+                    }
+                },
+                {
+                    role: { es: "Coordinador de Proyectos Tecnológicos", en: "Tech Project Coordinator" },
+                    company: "BANCO DAVIVIENDA",
+                    date: "10/09/2019 - 23/03/2021",
+                    location: "Tegucigalpa, Honduras",
+                    bullets: {
+                        es: [
+                            "Planificación e implementación del plan estratégico de TI alineado a objetivos institucionales.",
+                            "Definición e instauración de estándares de código ágil para agilizar el ciclo de vida del software.",
+                            "Liderazgo técnico de equipos de desarrollo adoptando marcos de trabajo SCRUM."
+                        ],
+                        en: [
+                            "Planned and defined the strategic IT roadmap aligned with corporate goals.",
+                            "Established agile software development guidelines for rapid delivery.",
+                            "Led multi-disciplinary dev teams using SCRUM methodology."
+                        ]
+                    }
+                },
+                {
+                    role: { es: "Analista Desarrollador Senior", en: "Senior Developer Analyst" },
+                    company: "BANCO DAVIVIENDA",
+                    date: "21/12/2016 - 30/08/2019",
+                    location: "Tegucigalpa, Honduras",
+                    bullets: {
+                        es: [
+                            "Arquitectura y desarrollo de la plataforma bancaria regional CYBERBANK con microservicios en C#, SQL Server, React JS, Redux y Node.js.",
+                            "Creación de servicios web de alto rendimiento para el core bancario sobre RPG LE en AS400.",
+                            "Desarrollo de módulos e integraciones cliente con Angular, Java y C# .NET."
+                        ],
+                        en: [
+                            "Architected and built the CYBERBANK regional platform using microservices with C#, SQL Server, React JS, Redux, and Node.js.",
+                            "Developed high-performance core banking web services with RPG LE on AS400.",
+                            "Built enterprise tools and client modules with Angular, Java, and C# .NET."
+                        ]
+                    }
+                },
+                {
+                    role: { es: "Desarrollador Web Senior", en: "Senior Web Developer" },
+                    company: "Beanario Software S.A",
+                    date: "20/01/2016 - 30/12/2018",
+                    location: "Tegucigalpa, Honduras",
+                    bullets: {
+                        es: [
+                            "Desarrollo Full Stack de un ecosistema web para delivery de alimentos en tiempo real utilizando Meteor.js, MongoDB y Node.js."
+                        ],
+                        en: [
+                            "Full Stack development of a real-time food delivery web system built with Meteor.js, MongoDB, and Node.js."
+                        ]
+                    }
+                }
+            ],
+            education: [
+                {
+                    date: "2007 - 2014",
+                    title: { es: "Ingeniero en Sistemas", en: "Systems Engineering Degree" },
+                    institution: "Universidad Nacional Autónoma de Honduras"
+                },
+                {
+                    date: "2003 - 2006",
+                    title: { es: "Técnico en Computación y Bachiller", en: "Computer Technician & Diploma" },
+                    institution: "Instituto Marista la Inmaculada, Honduras"
+                }
+            ],
+            languages: [
+                { name: { es: "Español", en: "Spanish" }, level: { es: "Nativo", en: "Native" } },
+                { name: { es: "Inglés", en: "English" }, level: { es: "Intermedio", en: "Intermediate" } }
+            ]
+        };
+
+        let currentLang = 'es';
+
+        // LÓGICA DE RENDERIZADO
+        function renderResume() {
+            // Textos dinámicos del Navbar
+            document.getElementById('nav-about').innerText = currentLang === 'es' ? 'Sobre mí' : 'About';
+            document.getElementById('nav-skills').innerText = currentLang === 'es' ? 'Habilidades' : 'Skills';
+            document.getElementById('nav-experience').innerText = currentLang === 'es' ? 'Experiencia' : 'Experience';
+            document.getElementById('nav-education').innerText = currentLang === 'es' ? 'Educación' : 'Education';
+            
+            // Títulos de Secciones
+            document.getElementById('lbl-skills').innerText = currentLang === 'es' ? 'Habilidades Técnicas' : 'Technical Skills';
+            document.getElementById('lbl-experience').innerText = currentLang === 'es' ? 'Experiencia Laboral' : 'Work Experience';
+            document.getElementById('lbl-education').innerText = currentLang === 'es' ? 'Educación' : 'Education';
+            document.getElementById('lbl-languages').innerText = currentLang === 'es' ? 'Idiomas' : 'Languages';
+
+            // Perfil
+            document.getElementById('profile-img').src = resumeData.profile.image;
+            document.getElementById('profile-status').innerText = resumeData.profile.status[currentLang];
+            document.getElementById('profile-name').innerText = resumeData.profile.name;
+            document.getElementById('profile-title').innerText = resumeData.profile.title[currentLang];
+            document.getElementById('profile-summary').innerText = resumeData.profile.summary[currentLang];
+
+            // Contact Pills
+            document.getElementById('profile-contact').innerHTML = `
+                <span class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-slate-700 transition"><i class="fa-solid fa-location-dot text-cyan-400"></i> ${resumeData.profile.location}</span>
+                <a href="mailto:${resumeData.profile.email}" class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition"><i class="fa-solid fa-envelope text-cyan-400"></i> ${resumeData.profile.email}</a>
+                <span class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-slate-700 transition"><i class="fa-solid fa-phone text-cyan-400"></i> ${resumeData.profile.phone}</span>
+                <a href="${resumeData.profile.linkedin}" target="_blank" class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition"><i class="fa-brands fa-linkedin text-cyan-400"></i> LinkedIn</a>
+            `;
+
+            // Skills Grid
+            document.getElementById('container-skills').innerHTML = resumeData.skills.map(skill => `
+                <div class="bg-slate-900/50 border border-slate-800/80 hover:border-cyan-500/40 p-3.5 rounded-xl transition duration-300 hover:-translate-y-1 group">
+                    <p class="text-xs font-bold text-slate-200 group-hover:text-cyan-400 transition">${skill.name}</p>
+                    <span class="text-[10px] text-slate-500 font-medium block mt-1">${skill.category}</span>
+                </div>
+            `).join('');
+
+            // Experience Timeline Card
+            document.getElementById('container-experience').innerHTML = resumeData.experience.map(job => `
+                <div class="relative group">
+                    <!-- Point Glow -->
+                    <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-slate-950 border-2 border-cyan-400 group-hover:bg-cyan-400 group-hover:shadow-[0_0_12px_rgba(6,182,212,0.8)] transition duration-300"></div>
+                    
+                    <div class="bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 p-6 rounded-2xl space-y-3 transition duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/60 pb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">${job.role[currentLang]}</h3>
+                                <p class="text-sm font-semibold text-cyan-400">${job.company}</p>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700/50">${job.date}</span>
+                                <p class="text-[11px] text-slate-500 mt-1">${job.location}</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2 pt-1">
+                            ${job.bullets[currentLang].map(bullet => `
+                                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    <i class="fa-solid fa-angle-right text-cyan-500 text-xs mt-1 shrink-0"></i>
+                                    <span>${bullet}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+
+            // Education
+            document.getElementById('container-education').innerHTML = resumeData.education.map(edu => `
+                <div class="bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 p-5 rounded-2xl space-y-1.5 transition">
+                    <span class="text-xs font-bold text-cyan-400">${edu.date}</span>
+                    <h3 class="text-base font-bold text-white">${edu.title[currentLang]}</h3>
+                    <p class="text-xs text-slate-400">${edu.institution}</p>
+                </div>
+            `).join('');
+
+            // Languages
+            document.getElementById('container-languages').innerHTML = resumeData.languages.map(lang => `
+                <div class="bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 p-5 rounded-2xl flex justify-between items-center transition">
+                    <span class="font-bold text-white text-sm">${lang.name[currentLang]}</span>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">${lang.level[currentLang]}</span>
+                </div>
+            `).join('');
+        }
+
+        // Alternar Idioma
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            document.getElementById('lang-text').innerText = currentLang === 'es' ? 'EN' : 'ES';
+            renderResume();
+        }
+
+        // Carga Inicial
+        document.addEventListener('DOMContentLoaded', renderResume);
+    </script>
+</body>
+</html>
