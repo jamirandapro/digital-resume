@@ -59,7 +59,7 @@
                 
                 <h1 id="profile-name" class="text-4xl sm:text-5xl font-black text-white tracking-tight"></h1>
                 <p id="profile-title" class="text-xl md:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"></p>
-                <p id="profile-summary" class="text-slate-400 leading-relaxed text-sm sm:text-base font-normal max-w-2xl"></p>
+                <p id="profile-summary" class="text-slate-400 leading-relaxed text-sm sm:text-base font-normal max-w-2xl text-justify"></p>
 
                 <!-- Contact Pills -->
                 <div id="profile-contact" class="flex flex-wrap justify-center md:justify-start gap-2.5 pt-2"></div>
@@ -133,26 +133,120 @@
                     es: "Ingeniero en Sistemas",
                     en: "Systems Engineer"
                 },
-                summary: {
+                summary2: {
                     es: "Ingeniero de Sistemas orientado a resultados con extensa trayectoria superando desafíos técnicos críticos en el sector bancario y software empresarial. Especializado en arquitectura de microservicios, integración de APIs y desarrollo Full Stack de alto rendimiento.",
                     en: "Results-oriented Systems Engineer with a proven track record of solving complex technical challenges in banking and enterprise software. Specialized in microservices architecture, API integrations, and high-performance Full Stack development."
-                }
+                },
+				summary: {
+					es: "Ingeniero de Sistemas y desarrollador de software con más de 12 años de experiencia en desarrollo, arquitectura y liderazgo técnico de soluciones empresariales y sistemas financieros críticos. Amplia trayectoria en el sector bancario, participando en el diseño y evolución de plataformas de banca empresarial y personal, sistemas core, plataformas de integración, microservicios y soluciones de transferencias interbancarias (ACH). Experiencia de extremo a extremo en análisis, arquitectura, desarrollo, integración, implementación y soporte de sistemas de alta disponibilidad, combinando tecnologías modernas como C#/.NET, SQL Server, React y Node.js con entornos legacy como IBM i/AS400, RPG y DB2. Orientado a la resolución de problemas complejos, modernización tecnológica, calidad de software y liderazgo de equipos de desarrollo.",
+					en: "Systems Engineer and software developer with 12+ years of experience in software development, architecture, and technical leadership of enterprise solutions and mission-critical financial systems. Extensive banking industry experience, contributing to the design and evolution of Corporate and Personal Banking platforms, core banking systems, integration platforms, microservices, and interbank transfer (ACH) solutions. End-to-end experience across requirements analysis, architecture, development, integration, deployment, and production support for high-availability systems, combining modern technologies such as C#/.NET, SQL Server, React, and Node.js with legacy environments including IBM i/AS400, RPG, and DB2. Strong focus on solving complex technical challenges, technology modernization, software quality, and technical team leadership."
+				}
+
             },
             skills: [
-                { name: "Next.js / React / Redux", category: "Frontend" },
-                { name: "Angular", category: "Frontend" },
-                { name: "Node.js / Meteor.js", category: "Backend" },
-                { name: "C# / ASP.NET MVC", category: "Backend" },
-                { name: "Java", category: "Backend" },
-                { name: "REST API / WSDL", category: "Architecture" },
-                { name: "MongoDB / SQL Server", category: "Database" },
-                { name: "AS400 DB2 & RPG Free", category: "Legacy/Core" },
-                { name: "Laravel 12 / Filament 5", category: "Full Stack" },
-                { name: "TDD / DDD / S.O.L.I.D", category: "Practices" },
-                { name: "AWS / GitHub / DevOps", category: "Cloud & Ops" },
-                { name: "Genexus EV2, EV3, 15, 16", category: "Frameworks" }
-            ],
+						// Frontend
+						{ name: "React / Next.js / Redux", category: "Frontend" },
+						{ name: "Angular / Meteor", category: "Frontend" },
+						{ name: "JavaScript / TypeScript / HTML5 / CSS3", category: "Frontend" },
+
+						// Backend
+						{ name: "C# / ASP.NET / .NET / .NET Core", category: "Backend" },
+						{ name: "Node.js", category: "Backend" },
+						{ name: "Java", category: "Backend" },
+						{ name: "Laravel / Filament", category: "Backend" },
+
+						// APIs & Integration
+						{ name: "REST APIs / SOAP / WSDL", category: "APIs & Integration" },
+						{ name: "API Integration / Enterprise Integration", category: "APIs & Integration" },
+						{ name: "Microservices / Distributed Systems", category: "APIs & Integration" },
+
+						// Architecture
+						{ name: "Software Architecture / Solution Design", category: "Architecture" },
+						{ name: "DDD / SOLID / Clean Architecture", category: "Architecture" },
+						{ name: "Integration Architecture", category: "Architecture" },
+
+						// Databases
+						{ name: "SQL Server / MySQL / MongoDB", category: "Database" },
+						{ name: "IBM i / DB2", category: "Database" },
+						{ name: "Stored Procedures / Database Optimization", category: "Database" },
+
+						// Legacy & Enterprise
+						{ name: "AS/400 / RPG Free", category: "Legacy & Enterprise" },
+						{ name: "GeneXus EV2 / EV3 / 15 / 16", category: "Legacy & Enterprise" },
+						{ name: "Legacy Systems Modernization", category: "Legacy & Enterprise" },
+
+						// Cloud & DevOps
+						{ name: "AWS", category: "Cloud & DevOps" },
+						{ name: "Azure DevOps", category: "Cloud & DevOps" },
+						{ name: "CI/CD / Continuous Integration & Delivery", category: "Cloud & DevOps" },
+						{ name: "Git / GitHub", category: "Cloud & DevOps" },
+						{ name: "IIS", category: "Cloud & DevOps" },
+						{ name: "Terraform", category: "Cloud & DevOps" },
+
+						// Engineering Practices
+						{ name: "Object-Oriented Programming (OOP)", category: "Engineering Practices" },
+						{ name: "TDD / Unit Testing", category: "Engineering Practices" },
+						{ name: "Clean Code", category: "Engineering Practices" },
+						{ name: "SOLID Principles", category: "Engineering Practices" },
+
+						// Leadership & Delivery
+						{ name: "Technical Leadership", category: "Leadership & Delivery" },
+						{ name: "Agile / Scrum", category: "Leadership & Delivery" },
+						{ name: "Team Coordination", category: "Leadership & Delivery" },
+						{ name: "Mentoring / Knowledge Transfer", category: "Leadership & Delivery" },
+
+						// Banking & Financial Systems
+						{ name: "Core Banking Systems", category: "Banking & Financial Systems" },
+						{ name: "ACH / Interbank Transfers", category: "Banking & Financial Systems" },
+						{ name: "Banking Platforms & Integrations", category: "Banking & Financial Systems" }
+					],
             experience: [
+				{
+					role: { es: "Senior Developer", en: "Senior Developer" },
+					company: "ANDES DEVELOPMENT",
+					date: "01/04/2026 - 31/07/2026",
+					location: "Tegucigalpa, Honduras",
+					bullets: {
+						es: [
+							"Responsable del desarrollo end-to-end de soluciones web para el sector bancario, desde la definición de requerimientos hasta la implementación de las plataformas y sus paneles administrativos.",
+							"Desarrollé para Banco Davivienda una plataforma de trivias y quiniela mundialista, compuesta por un sitio web público y un panel administrativo para la gestión integral de la plataforma.",
+							"Implementé el backend, lógica de negocio y panel administrativo utilizando Laravel 12 y Filament 5, con PostgreSQL como motor de base de datos.",
+							"Desarrollé para Banco Atlántida una plataforma de locaciones con su respectivo panel administrativo para la gestión y actualización de información.",
+							"Apliqué un enfoque de desarrollo asistido por inteligencia artificial utilizando Claude, acelerando el proceso de implementación y resolución de problemas técnicos."
+						],
+						en: [
+							"Responsible for the end-to-end development of web solutions for the banking sector, from requirements definition through platform and administrative panel implementation.",
+							"Developed a trivia and World Cup prediction platform for Banco Davivienda, consisting of a public-facing website and an administrative panel for comprehensive platform management.",
+							"Implemented the backend, business logic, and administrative panel using Laravel 12 and Filament 5, with PostgreSQL as the database engine.",
+							"Developed a locations platform for Banco Atlántida, including an administrative panel for managing and updating location information.",
+							"Applied an AI-assisted development approach using Claude, accelerating implementation and technical problem-solving throughout the development process."
+						]
+					}
+				},
+				{
+					role: { es: "Founder & Software Engineer", en: "Fundadora e Ingeniera de Software" },
+					company: "SoftAlgoRythm",
+					date: "01/09/2024 - Actual",
+					location: "Tegucigalpa, Honduras",
+					bullets: {
+						es: [
+							"Fundé y lidero SoftAlgoRythm, una empresa independiente de desarrollo de software enfocada en el diseño, desarrollo e implementación de aplicaciones web y soluciones empresariales personalizadas.",
+							"Gestiono el ciclo completo de desarrollo de software, incluyendo análisis de requerimientos, arquitectura de soluciones, desarrollo, diseño de bases de datos, pruebas, implementación y mantenimiento.",
+							"Diseño y desarrollo aplicaciones utilizando tecnologías como C#, .NET, SQL Server, React, Next.js, Laravel y AWS.",
+							"Proporciono consultoría técnica y desarrollo de soluciones adaptadas a los requerimientos específicos de cada cliente, desde la conceptualización hasta la puesta en producción.",
+							"Gestiono decisiones técnicas, planificación de proyectos, prioridades de desarrollo y evolución de los productos y servicios tecnológicos de la empresa.",
+							"Mantengo una participación activa y continua en la empresa, combinando su gestión y desarrollo con proyectos y compromisos profesionales."
+						],
+						en: [
+							"Founded and lead SoftAlgoRythm, an independent software development company focused on designing, developing, and delivering custom web and business applications.",
+							"Lead the end-to-end development lifecycle, including requirements analysis, solution architecture, development, database design, testing, deployment, and ongoing maintenance.",
+							"Design and develop scalable applications using modern technologies including C#, .NET, SQL Server, React, Next.js, Laravel, and AWS.",
+							"Provide technical consulting and software solutions tailored to client business requirements, from initial concept through production delivery.",
+							"Manage technical decisions, project planning, development priorities, and the evolution of the company's software products and services.",
+							"Maintain continuous involvement in the company while working on client projects and professional engagements, ensuring its ongoing technical and business development."
+						]
+					}
+				},
                 {
                     role: { es: "Senior Developer", en: "Senior Developer" },
                     company: "BANCO LAFISE",
@@ -160,18 +254,26 @@
                     location: "Tegucigalpa, Honduras",
                     bullets: {
                         es: [
-                            "Mantenimiento y desarrollo para la herramienta SOFIA en el sistema transaccional de efectivo.",
-                            "Diagnóstico y resolución de incidencias en producción para la plataforma de banca por internet.",
-                            "Diseño y despliegue de APIs regionales para la interoperabilidad de sistemas core e internos.",
-                            "Implementación de pipelines de CI/CD e integración continua utilizando Azure DevOps.",
-                            "Optimización y creación de procedimientos almacenados para el núcleo bancario."
+                            "Desarrollé y mantuve soluciones bancarias y componentes críticos, incluyendo el sistema transaccional de efectivo SOFIA y servicios relacionados con la banca por Internet.",
+							"Participé en el diseño y evolución de Integrador Web, una plataforma centralizada de desarrollo e integración que estandarizó la creación, implementación y operación de aplicaciones para diferentes áreas del banco, reemplazando un modelo basado en desarrollos independientes y fragmentados.",
+							"Diseñé e implementé APIs y servicios de integración regionales para permitir la interoperabilidad entre sistemas core bancarios, aplicaciones internas y plataformas regionales.",
+							"Lideré el rediseño y modernización de los servicios ACH del banco, identificando debilidades arquitectónicas y funcionales e implementando mejoras orientadas a la confiabilidad, mantenibilidad, integración y rendimiento del sistema.",
+							"Desarrollé y optimicé procedimientos almacenados complejos y componentes de base de datos utilizados por los sistemas core bancarios.",
+							"Implementé y mantuve pipelines de CI/CD y flujos de desarrollo utilizando Azure DevOps, mejorando la automatización y consistencia del ciclo de entrega de software.",
+							"Diagnostiqué y resolví incidencias críticas en producción que afectaban la banca por Internet y otros sistemas de negocio, contribuyendo a garantizar la continuidad de los servicios.",
+							"Apoyé el onboarding y capacitación técnica de nuevos desarrolladores y practicantes, transfiriendo conocimientos sobre sistemas bancarios, estándares de desarrollo, arquitecturas y herramientas internas.",
+							"Colaboré con equipos técnicos y funcionales de diferentes áreas para analizar requerimientos, diseñar soluciones y entregar mejoras a las plataformas bancarias regionales."
                         ],
                         en: [
-                            "Maintained and developed core components for the SOFIA transactional cash system.",
-                            "Diagnosed and resolved critical production bugs for the online banking platform.",
-                            "Designed and deployed regional APIs for internal systems interoperability.",
-                            "Implemented CI/CD pipelines and version control workflows using Azure DevOps.",
-                            "Optimized and created complex stored procedures for core banking databases."
+                            "Developed and maintained critical banking solutions and core components, including the SOFIA transactional cash system and online banking services.",
+							"Contributed to the design and evolution of Integrador Web, a centralized development and integration platform that standardized the creation, deployment, and operation of applications across different areas of the bank, replacing fragmented and independent development approaches.",
+							"Designed and implemented regional APIs and integration services to enable interoperability between core banking systems, internal applications, and regional platforms.",
+							"Led the redesign and modernization of the bank's ACH services, identifying architectural and functional weaknesses and implementing improvements to reliability, maintainability, integration, and overall system performance.",
+							"Developed and optimized complex stored procedures and database components supporting core banking operations.",
+							"Implemented and maintained CI/CD pipelines and development workflows using Azure DevOps, improving automation and consistency across the software delivery lifecycle.",
+							"Diagnosed and resolved critical production incidents affecting online banking and other business-critical systems, ensuring service continuity and minimizing operational impact.",
+							"Supported the onboarding and technical training of new developers and interns, transferring knowledge about banking systems, development standards, architectures, and internal tools.",
+							"Collaborated with technical and business teams across different areas to analyze requirements, design solutions, and deliver improvements to regional banking platforms."
                         ]
                     }
                 },
@@ -182,14 +284,24 @@
                     location: "Tegucigalpa, Honduras",
                     bullets: {
                         es: [
-                            "Planificación e implementación del plan estratégico de TI alineado a objetivos institucionales.",
-                            "Definición e instauración de estándares de código ágil para agilizar el ciclo de vida del software.",
-                            "Liderazgo técnico de equipos de desarrollo adoptando marcos de trabajo SCRUM."
+                            "Lideré la coordinación técnica de iniciativas de desarrollo de software para Banca Empresarial, Banca Personal, Operaciones y Canales, supervisando equipos, prioridades, recursos y entregables.",
+							"Coordiné y asigné recursos técnicos y humanos, definiendo roles, responsabilidades y flujos de trabajo de acuerdo con los requerimientos de cada proyecto y área de negocio.",
+							"Proporcioné liderazgo técnico y orientación arquitectónica, definiendo estructuras de aplicaciones, estrategias de integración, estándares de desarrollo y decisiones tecnológicas para nuevas iniciativas y plataformas bancarias existentes.",
+							"Establecí y estandaricé prácticas de desarrollo, estándares de código y patrones arquitectónicos con el objetivo de mejorar la mantenibilidad, consistencia y velocidad de entrega de los equipos.",
+							"Lideré la adopción y ejecución de metodologías Agile/SCRUM, coordinando equipos de desarrollo, actividades técnicas, prioridades y entregables.",
+							"Diseñé e implementé procesos de transferencia de conocimiento y onboarding, permitiendo que nuevos integrantes comprendieran rápidamente los sistemas, arquitecturas, prácticas de desarrollo y procesos de negocio del banco.",
+							"Supervisé la evolución y mantenimiento de soluciones desarrolladas previamente para el banco, asegurando su integración y continuidad dentro del ecosistema tecnológico de la organización.",
+							"Actué como puente técnico entre las áreas de negocio, gestión de proyectos, equipos de desarrollo y liderazgo de TI, transformando requerimientos de negocio en estrategias técnicas y planes de desarrollo ejecutables."
                         ],
                         en: [
-                            "Planned and defined the strategic IT roadmap aligned with corporate goals.",
-                            "Established agile software development guidelines for rapid delivery.",
-                            "Led multi-disciplinary dev teams using SCRUM methodology."
+                            "Led the technical coordination of software development initiatives across Corporate Banking, Personal Banking, Operations, and Banking Channels, overseeing teams, priorities, resources, and delivery.",
+							"Coordinated and assigned technical and human resources, defining team roles, responsibilities, and development workflows according to project and business requirements.",
+							"Provided technical leadership and software architecture guidance, defining application structures, integration approaches, development standards, and technology decisions for new initiatives and existing banking platforms.",
+							"Established and standardized software development practices, coding guidelines, and architectural patterns to improve maintainability, consistency, and delivery across development teams.",
+							"Led the adoption and execution of Agile/SCRUM methodologies, coordinating development teams, technical activities, priorities, and project deliverables.",
+							"Designed and implemented knowledge-transfer and onboarding processes to ensure new team members could quickly understand the bank's systems, architectures, development practices, and business processes.",
+							"Oversaw the evolution and maintenance of solutions previously developed for the bank, ensuring their integration and continued operation as part of the organization's broader technology ecosystem.",
+							"Served as a technical bridge between business stakeholders, project management, development teams, and IT leadership, translating business requirements into technical strategies and actionable development plans."
                         ]
                     }
                 },
@@ -200,14 +312,48 @@
                     location: "Tegucigalpa, Honduras",
                     bullets: {
                         es: [
-                            "Arquitectura y desarrollo de la plataforma bancaria regional CYBERBANK con microservicios en C#, SQL Server, React JS, Redux y Node.js.",
-                            "Creación de servicios web de alto rendimiento para el core bancario sobre RPG LE en AS400.",
-                            "Desarrollo de módulos e integraciones cliente con Angular, Java y C# .NET."
+							"Diseñé y desarrollé nuevas soluciones bancarias como parte de la transformación tecnológica regional del banco, dando soporte a las áreas de Banca Empresarial y Banca Personal.",
+							"Participé en el desarrollo e integración de CYBERBANK, una nueva plataforma bancaria destinada a modernizar y sustituir las plataformas existentes de Banca Empresarial y Banca Personal.",
+							"Diseñé y desarrollé Servibot, una plataforma de integración basada en microservicios compuesta por servicios interconectados que permitían la comunicación entre los sistemas bancarios existentes y la nueva plataforma CYBERBANK.",
+							"Diseñé y desarrollé de principio a fin una plataforma ACH para procesar transferencias interbancarias entre instituciones financieras a nivel nacional, incluyendo bancos y cooperativas, cubriendo el ciclo completo de análisis, arquitectura, desarrollo, integración, pruebas, implementación y soporte.",
+							"Desarrollé microservicios y APIs escalables y de alto rendimiento utilizando C#, .NET, SQL Server y Node.js, permitiendo la integración entre diferentes sistemas bancarios y áreas de negocio.",
+							"Desarrollé servicios web para los sistemas del core bancario utilizando RPG Free sobre IBM AS/400, facilitando la integración entre sistemas legacy y aplicaciones modernas.",
+							"Desarrollé nuevas funcionalidades e integraciones bancarias para diferentes áreas, incluyendo Operaciones, Canales, Banca Empresarial y Banca Personal.",
+							"Desarrollé aplicaciones web y herramientas empresariales utilizando React.js, Redux, Angular, Java y C# .NET.",
+							"Participé en el ciclo completo de desarrollo de software, incluyendo análisis de requerimientos, diseño de soluciones, desarrollo, integración, pruebas, implementación y soporte en producción."
+						],
+						en: [
+							"Designed and developed new banking solutions as part of the bank's regional digital transformation, supporting both Corporate Banking and Personal Banking.",
+							"Contributed to the development and integration of CYBERBANK, a new banking platform aimed at modernizing and replacing the existing Corporate and Personal Banking platforms.",
+							"Designed and developed Servibot, a microservices-based integration platform composed of interconnected services that enabled communication between existing banking systems and the new CYBERBANK platform.",
+							"Designed and developed an end-to-end ACH platform for processing interbank transfers between financial institutions nationwide, including banks and credit unions, covering requirements analysis, architecture, development, integration, testing, deployment, and production support.",
+							"Developed scalable and high-performance microservices and APIs using C#, .NET, SQL Server, and Node.js, supporting integrations across multiple banking systems and business areas.",
+							"Developed web services for the bank's core banking systems using RPG Free on IBM AS/400, enabling integration between legacy systems and modern applications.",
+							"Developed new banking functionalities and integrations for multiple business areas, including Operations, Banking Channels, Corporate Banking, and Personal Banking.",
+							"Developed modern web applications and enterprise tools using React.js, Redux, Angular, Java, and C# .NET.",
+							"Participated throughout the end-to-end software development lifecycle, including requirements analysis, solution design, development, integration, testing, deployment, and production support."
+						]
+                    }
+                },
+                {
+                    role: { es: "Analista Desarrollador", en: "Developer Analyst" },
+                    company: "BANCO DAVIVIENDA",
+                    date: "20/03/2014 - 20/12/2016",
+                    location: "Tegucigalpa, Honduras",
+                    bullets: {
+                        es: [
+                            "Desarrollé, mantuve y mejoré funcionalidades de los sistemas de Banca Empresarial y Banca Personal.",
+							"Participé en el ciclo completo de desarrollo de software, desde el análisis de requerimientos y diseño de soluciones hasta el desarrollo, pruebas, implementación y soporte en producción.",
+							"Desarrollé y mantuve productos y servicios bancarios, incluyendo servicios de pago, transacciones bancarias, nuevas funcionalidades y mejoras a los sistemas existentes.",
+							"Trabajé en conjunto con equipos funcionales y técnicos para analizar requerimientos y convertir las necesidades del negocio en soluciones tecnológicas.",
+							"Desarrollé y mantuve aplicaciones utilizando GeneXus, RPG Free e IBM DB2, trabajando sobre sistemas empresariales existentes y entornos de infraestructura legacy del banco.",
                         ],
                         en: [
-                            "Architected and built the CYBERBANK regional platform using microservices with C#, SQL Server, React JS, Redux, and Node.js.",
-                            "Developed high-performance core banking web services with RPG LE on AS400.",
-                            "Built enterprise tools and client modules with Angular, Java, and C# .NET."
+                            "Developed, maintained, and enhanced core functionality for Corporate Banking and Personal Banking platforms.",
+							"Participated in the end-to-end software development lifecycle, from requirements analysis and solution design to development, testing, deployment, and production support.",
+							"Developed and maintained banking products and services, including payment services, banking transactions, new business functionalities, and system enhancements.",
+							"Worked closely with business and technical teams to analyze requirements and translate business needs into technical solutions.",
+							"Developed and maintained applications using GeneXus, RPG Free, and IBM DB2, working within the bank's existing enterprise systems and legacy infrastructure."
                         ]
                     }
                 },
@@ -218,10 +364,38 @@
                     location: "Tegucigalpa, Honduras",
                     bullets: {
                         es: [
-                            "Desarrollo Full Stack de un ecosistema web para delivery de alimentos en tiempo real utilizando Meteor.js, MongoDB y Node.js."
+                            "Lideré el desarrollo Full Stack de una plataforma web de pedidos y delivery de alimentos utilizando Meteor.js, Node.js y MongoDB.",
+							"Desarrollé la interfaz de comercio electrónico para clientes, permitiendo consultar productos, personalizar pedidos, crear combos y realizar compras.",
+							"Desarrollé un panel administrativo para la gestión de productos, menús, combos, inventario, pedidos y demás información operativa.",
+							"Implementé funcionalidades de gestión de inventario para apoyar la preparación y cumplimiento de los pedidos realizados por los clientes.",
+							"Desarrollé e integré los componentes frontend y backend de la plataforma, cubriendo el flujo completo de pedidos y delivery de alimentos."
                         ],
                         en: [
-                            "Full Stack development of a real-time food delivery web system built with Meteor.js, MongoDB, and Node.js."
+                            "Led Full Stack development of a web-based food ordering and delivery platform using Meteor.js, Node.js, and MongoDB.",
+							"Developed the customer-facing e-commerce interface, allowing users to browse products, customize orders, build meal combos, and complete purchases.",
+							"Developed an administrative dashboard for managing products, menus, combos, inventory, orders, and other operational data.",
+							"Implemented inventory management functionality to support the preparation and fulfillment of customer orders.",
+							"Developed and integrated the platform's frontend and backend components to support the end-to-end food ordering and delivery workflow."
+                        ]
+                    }
+                },
+                {
+                    role: { es: "Desarrollador Móvil", en: "Mobile Developer" },
+                    company: "Dirección Ejecutiva de Ingresos (D.E.I)",
+                    date: "03/06/2013 – 18/10/2013",
+                    location: "Tegucigalpa, Honduras",
+                    bullets: {
+                        es: [
+                            "Desarrollé una aplicación móvil híbrida para Android que permitía consultar información vehicular mediante el número de placa.",
+							"Implementé funcionalidades para consultar y mostrar el estado de registro y pagos del vehículo, incluyendo información sobre pagos vigentes o vencidos.",
+							"Desarrollé funcionalidades para consultar y mostrar información relacionada con la revisión vehicular, permitiendo verificar su estado y datos asociados.",
+							"Desarrollé la aplicación utilizando HTML5, CSS3, JavaScript, jQuery Mobile y PhoneGap."
+                        ],
+                        en: [
+                            "Developed a hybrid mobile application for Android to facilitate vehicle information queries using license plate numbers.",
+							"Implemented functionality to query and display the vehicle's registration/payment status, including whether taxes or fees were current or overdue.",
+							"Developed functionality to display vehicle inspection information, allowing users to verify the vehicle's inspection status and related data.",
+							"Built the application using HTML5, CSS3, JavaScript, jQuery Mobile, and PhoneGap."
                         ]
                     }
                 }
@@ -239,8 +413,14 @@
                 }
             ],
             languages: [
-                { name: { es: "Español", en: "Spanish" }, level: { es: "Nativo", en: "Native" } },
-                { name: { es: "Inglés", en: "English" }, level: { es: "Intermedio", en: "Intermediate" } }
+                { 
+					name: { es: "Español", en: "Spanish" }, 
+					level: { es: "Nativo", en: "Native" } 
+				},
+                { 
+					name: { es: "Inglés", en: "English" }, 
+					level: { es: "Intermedio", en: "Intermediate" } 
+				}
             ]
         };
 
@@ -269,10 +449,34 @@
 
             // Contact Pills
             document.getElementById('profile-contact').innerHTML = `
-                <span class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-slate-700 transition"><i class="fa-solid fa-location-dot text-cyan-400"></i> ${resumeData.profile.location}</span>
-                <a href="mailto:${resumeData.profile.email}" class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition"><i class="fa-solid fa-envelope text-cyan-400"></i> ${resumeData.profile.email}</a>
-                <span class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-slate-700 transition"><i class="fa-solid fa-phone text-cyan-400"></i> ${resumeData.profile.phone}</span>
-                <a href="${resumeData.profile.linkedin}" target="_blank" class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition"><i class="fa-brands fa-linkedin text-cyan-400"></i> LinkedIn</a>
+                <span class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-slate-700 transition">
+					<i class="fa-solid fa-location-dot text-cyan-400"></i> 
+					${resumeData.profile.location}
+				</span>
+                <a href="mailto:${resumeData.profile.email}" class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition">
+					<i class="fa-solid fa-envelope text-cyan-400"></i> 
+					${resumeData.profile.email}
+				</a>
+				<a 
+					href="tel:${resumeData.profile.phone.replace(/\D/g, '')}"
+					class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-slate-700 transition"
+				>
+					<i class="fa-solid fa-phone text-cyan-400"></i> 
+					${resumeData.profile.phone}
+				</a>
+				<a 
+					href="https://wa.me/${resumeData.profile.phone.replace(/\D/g, '')}" 
+					target="_blank"
+					rel="noopener noreferrer"
+					class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-green-500/50 hover:text-green-400 transition"
+				>
+					<i class="fa-brands fa-whatsapp text-green-400"></i>
+					${resumeData.profile.phone}
+				</a>
+                <a href="${resumeData.profile.linkedin}" target="_blank" class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition">
+					<i class="fa-brands fa-linkedin text-cyan-400"></i> 
+					LinkedIn
+				</a>
             `;
 
             // Skills Grid
