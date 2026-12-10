@@ -157,7 +157,6 @@
                 image: "./profile.jpg",
                 location: "Alcorcón, Madrid, España",
                 email: "jamiranda.pro@gmail.com",
-                phone: "+34 624516766",
                 linkedin: "https://www.linkedin.com/in/jamirandapro/",
                 status: {
                     es: "Senior Software Engineer",
@@ -186,7 +185,7 @@
                 { name: "React · Next.js · Redux Toolkit · React Hooks", category: "Frontend" },
                 { name: "Angular · AngularJS · Vue 3 · Meteor.js", category: "Frontend" },
                 { name: "JavaScript · TypeScript · HTML5 · CSS3 · Ajax · JSON · XML", category: "Frontend" },
-                { name: "Tailwind CSS · Material UI · jQuery Mobile · PhoneGap", category: "Frontend & Mobile" },
+                { name: "Tailwind CSS · Material UI · jQuery Mobile · Gap", category: "Frontend & Mobile" },
                 { name: "Android · Hybrid Mobile Development", category: "Frontend & Mobile" },
                 { name: "REST APIs · RESTful · SOAP · WSDL · Swagger", category: "APIs & Integration" },
                 { name: "Microservices · SOA · Distributed Systems · BFF", category: "APIs & Integration" },
@@ -404,13 +403,13 @@
                             "Desarrollé una aplicación móvil híbrida para Android que permitía consultar información vehicular mediante el número de placa.",
 							"Implementé funcionalidades para consultar y mostrar el estado de registro y pagos del vehículo, incluyendo información sobre pagos vigentes o vencidos.",
 							"Desarrollé funcionalidades para consultar y mostrar información relacionada con la revisión vehicular, permitiendo verificar su estado y datos asociados.",
-							"Desarrollé la aplicación utilizando HTML5, CSS3, JavaScript, jQuery Mobile y PhoneGap."
+							"Desarrollé la aplicación utilizando HTML5, CSS3, JavaScript, jQuery Mobile y Gap."
                         ],
                         en: [
                             "Developed a hybrid mobile application for Android to facilitate vehicle information queries using license plate numbers.",
 							"Implemented functionality to query and display the vehicle's registration/payment status, including whether taxes or fees were current or overdue.",
 							"Developed functionality to display vehicle inspection information, allowing users to verify the vehicle's inspection status and related data.",
-							"Built the application using HTML5, CSS3, JavaScript, jQuery Mobile, and PhoneGap."
+							"Built the application using HTML5, CSS3, JavaScript, jQuery Mobile, and Gap."
                         ]
                     }
                 }
@@ -497,11 +496,8 @@
       $("profile-status").textContent = p.status[currentLang];
       $("profile-summary").textContent = p.summary[currentLang];
       $("skill-count").textContent = resumeData.skills.length;
-      const phone = (p.phone || "").replace(/\D/g, "");
       $("profile-contact").innerHTML = `
         <a class="contact-link" href="mailto:${safe(p.email)}"><i class="fa-solid fa-envelope" style="color:var(--accent)"></i>${safe(p.email)}</a>
-        <a class="contact-link" href="tel:${phone}"><i class="fa-solid fa-phone" style="color:var(--accent)"></i>${safe(p.phone)}</a>
-        <a class="contact-link" href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp text-emerald-400"></i>WhatsApp</a>
         <a class="contact-link" href="${safe(p.linkedin)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" style="color:var(--accent-2)"></i>LinkedIn</a>`;
     }
 
