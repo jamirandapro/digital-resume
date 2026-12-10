@@ -1,127 +1,161 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Angel Miranda | Senior Software Engineer</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-	<link rel="icon" href="./favicon.ico" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Portfolio profesional de Angel Miranda, Ingeniero de Sistemas y Senior Software Engineer.">
+  <title>Angel Miranda | Senior Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="./favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --bg: #080d18; --panel: #101827; --panel-2: #131f31;
+      --line: rgba(148,163,184,.15); --muted: #91a0b5;
+      --text: #edf4ff; --accent: #55d6c2; --accent-2: #65a8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background:
+        radial-gradient(ellipse at 82% 0%, rgba(45, 112, 166, .18), transparent 34rem),
+        radial-gradient(ellipse at 5% 28%, rgba(37, 163, 151, .08), transparent 28rem),
+        var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .page-shell { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
+    .glass-nav { background: rgba(8,13,24,.78); border: 1px solid var(--line); backdrop-filter: blur(18px); }
+    .eyebrow { color: var(--accent); letter-spacing: .18em; text-transform: uppercase; font-size: .68rem; font-weight: 800; }
+    .section-heading { display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+    .section-heading:before { content:""; width:4px; height:30px; border-radius:8px; background:linear-gradient(180deg,var(--accent),var(--accent-2)); }
+    .section-heading h2 { font-size:clamp(1.45rem,3vw,2rem); font-weight:800; letter-spacing:-.04em; }
+    .surface { background:linear-gradient(145deg,rgba(19,31,49,.92),rgba(13,22,36,.94)); border:1px solid var(--line); box-shadow:0 18px 55px rgba(0,0,0,.15); }
+    .skill-card { position:relative; overflow:hidden; min-height:190px; background:linear-gradient(145deg,rgba(19,31,49,.96),rgba(12,20,33,.96)); border:1px solid var(--line); border-radius:20px; padding:22px; transition:transform .25s,border-color .25s,background .25s; }
+    .skill-card:hover { transform:translateY(-4px); border-color:rgba(85,214,194,.45); background:linear-gradient(145deg,rgba(23,42,61,.98),rgba(12,24,38,.98)); }
+    .skill-card:after { content:""; position:absolute; width:130px; height:130px; right:-60px; top:-65px; border-radius:50%; background:rgba(85,214,194,.055); }
+    .skill-icon { width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:var(--accent);background:rgba(85,214,194,.09);border:1px solid rgba(85,214,194,.17);font-size:1.05rem; }
+    .skill-tag { display:inline-flex;align-items:center;padding:7px 10px;border:1px solid rgba(148,163,184,.15);background:rgba(5,11,20,.48);border-radius:9px;color:#c5d1e1;font-size:.72rem;line-height:1.35; }
+    .job-card { position:relative; padding:26px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(145deg,rgba(18,29,46,.94),rgba(12,20,33,.94)); transition:border-color .2s,transform .2s; }
+    .job-card:hover { border-color:rgba(101,168,255,.35); transform:translateY(-2px); }
+    .job-dot { position:absolute; left:-39px; top:31px; width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 5px rgba(85,214,194,.08); }
+    .contact-link { display:inline-flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid var(--line);background:rgba(15,25,40,.72);border-radius:11px;color:#c8d4e4;font-size:.77rem;transition:.2s; }
+    .contact-link:hover { border-color:rgba(85,214,194,.5);color:var(--accent); }
+    .metric { border-left:1px solid var(--line); padding-left:20px; }
+    .metric:first-child { border-left:0;padding-left:0; }
+    .soft-rule { border-color:var(--line); }
+    @media(max-width:700px) {
+      .page-shell { width:min(100% - 28px,1160px); }
+      .job-card { padding:19px; }
+      .job-dot { left:-29px; }
+      .metric { border-left:0;padding-left:0; }
+    }
+    @media print {
+      @page { margin: 12mm; }
+      body { background:#fff!important;color:#172033!important; }
+      header,footer,.no-print,.ambient { display:none!important; }
+      .page-shell { width:100%; }
+      main { padding-top:0!important; }
+      .surface,.skill-card,.job-card { background:#fff!important;box-shadow:none!important;border:1px solid #d8dee8!important;color:#172033!important;break-inside:avoid; }
+      .skill-tag { background:#f4f7fb!important;color:#334155!important;border-color:#dbe2ea!important; }
+      .text-slate-300,.text-slate-400,.text-slate-500 { color:#475569!important; }
+      .text-white { color:#172033!important; }
+      .job-dot { background:#fff!important; }
+      a { color:inherit!important;text-decoration:none!important; }
+      section { break-inside:auto; }
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-white relative overflow-x-hidden">
+<body class="antialiased selection:bg-teal-300 selection:text-slate-950">
+  <div class="ambient fixed inset-0 pointer-events-none -z-10 opacity-30" style="background-image:linear-gradient(rgba(148,163,184,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.035) 1px,transparent 1px);background-size:42px 42px"></div>
 
-    <!-- Pattern Background Glow -->
-    <div class="fixed inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none -z-10"></div>
-    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-tr from-cyan-500/10 to-blue-600/10 blur-[120px] pointer-events-none -z-10 rounded-full"></div>
+  <header class="no-print sticky top-0 z-50 border-b border-slate-800/60" style="background:rgba(8,13,24,.82);backdrop-filter:blur(18px)">
+    <div class="page-shell flex items-center justify-between gap-4 py-4">
+      <a href="#about" class="flex items-center gap-3">
+        <span class="grid place-items-center w-10 h-10 rounded-xl text-slate-950 font-black" style="background:linear-gradient(135deg,var(--accent),var(--accent-2))">AM</span>
+        <span class="leading-tight"><strong class="block text-sm tracking-wide">ANGEL MIRANDA</strong><small class="text-slate-500 text-[10px] tracking-[.2em] uppercase">Software Engineering</small></span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold text-slate-400">
+        <a href="#about" id="nav-about" class="hover:text-teal-300 transition">Perfil</a>
+        <a href="#skills" id="nav-skills" class="hover:text-teal-300 transition">Especialidades</a>
+        <a href="#experience" id="nav-experience" class="hover:text-teal-300 transition">Experiencia</a>
+        <a href="#education" id="nav-education" class="hover:text-teal-300 transition">Formación</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold text-slate-950 hover:brightness-110 transition" style="background:var(--accent)"><i class="fa-solid fa-file-pdf"></i><span id="print-text">Descargar CV</span></button>
+        <button id="lang-toggle" onclick="toggleLanguage()" class="rounded-xl border border-slate-700 px-3.5 py-2.5 text-xs font-bold text-teal-300 hover:bg-slate-800 transition"><i class="fa-solid fa-globe mr-1"></i><span id="lang-text">EN</span></button>
+      </div>
+    </div>
+  </header>
 
-    <!-- Header / Navbar Floating -->
-    <header class="sticky top-4 z-50 max-w-5xl mx-auto px-4">
-        <div class="bg-slate-900/70 backdrop-blur-xl border border-slate-800/80 rounded-2xl px-6 py-3.5 flex justify-between items-center shadow-2xl shadow-cyan-950/20">
-            <a href="#" class="text-xl font-black tracking-wider text-white hover:text-cyan-400 transition flex items-center gap-1.5 group">
-                <span class="bg-cyan-500 text-slate-950 px-2 py-0.5 rounded-lg text-sm font-extrabold group-hover:bg-cyan-400 transition">Angel</span>
-                <span class="text-slate-200">Miranda</span>
-            </a>
-            
-            <nav class="hidden md:flex space-x-8 text-sm font-semibold text-slate-400">
-                <a href="#about" class="hover:text-cyan-400 transition" id="nav-about">Sobre mí</a>
-                <a href="#skills" class="hover:text-cyan-400 transition" id="nav-skills">Habilidades</a>
-                <a href="#experience" class="hover:text-cyan-400 transition" id="nav-experience">Experiencia</a>
-                <a href="#education" class="hover:text-cyan-400 transition" id="nav-education">Educación</a>
-            </nav>
-
-            <div class="flex items-center gap-3">
-                <button id="lang-toggle" onclick="toggleLanguage()" class="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700/80 text-cyan-400 px-3.5 py-1.5 rounded-xl border border-slate-700/60 text-xs font-bold tracking-wider transition shadow-sm hover:border-cyan-500/40">
-                    <i class="fa-solid fa-globe text-xs"></i>
-                    <span id="lang-text">EN</span>
-                </button>
-            </div>
+  <main class="page-shell pt-14 sm:pt-20 pb-24 space-y-24">
+    <section id="about" class="grid lg:grid-cols-[1.55fr_.75fr] gap-8 lg:gap-12 items-stretch">
+      <div class="flex flex-col justify-center">
+        <p class="eyebrow mb-5"><span class="inline-block w-7 h-px align-middle mr-2" style="background:var(--accent)"></span><span id="hero-kicker">Perfil profesional</span></p>
+        <h1 id="profile-name" class="text-5xl sm:text-6xl lg:text-7xl font-black tracking-[-.065em] leading-[.98] text-white">Angel Miranda</h1>
+        <p id="profile-title" class="mt-5 text-xl sm:text-2xl font-semibold" style="color:var(--accent)">Ingeniero en Sistemas</p>
+        <div class="mt-5 flex items-center gap-2 text-xs text-slate-400"><i class="fa-solid fa-location-dot" style="color:var(--accent)"></i><span id="profile-location"></span><span class="mx-1 text-slate-700">/</span><span id="profile-status"></span></div>
+        <p id="profile-summary" class="mt-7 max-w-3xl text-sm text-justify sm:text-base leading-8 text-slate-300"></p>
+        <div id="profile-contact" class="mt-8 flex flex-wrap gap-2"></div>
+      </div>
+      <aside class="surface rounded-[28px] p-6 sm:p-8 flex flex-col justify-between min-h-[330px]">
+        <div class="flex items-center justify-between">
+          <span class="eyebrow" id="highlight-label">Trayectoria</span>
+          <span class="w-2.5 h-2.5 rounded-full" style="background:var(--accent);box-shadow:0 0 18px var(--accent)"></span>
         </div>
-    </header>
+        <div class="flex items-center gap-5 py-8">
+          <div class="relative shrink-0">
+            <div class="absolute -inset-1 rounded-full blur-md opacity-50" style="background:linear-gradient(135deg,var(--accent),var(--accent-2))"></div>
+            <img id="profile-img" src="./profile.jpg" alt="Angel Miranda" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover border-4 border-slate-900 bg-slate-800">
+          </div>
+          <div><p class="text-4xl font-black text-white tracking-tight">12<span style="color:var(--accent)">+</span></p><p id="years-label" class="text-xs leading-5 text-slate-400 mt-1">años de experiencia profesional</p></div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 border-t pt-5 soft-rule">
+          <div><p class="text-xl font-bold text-white" id="skill-count">28</p><p id="domains-label" class="text-[11px] text-slate-500 mt-1">competencias técnicas</p></div>
+          <div><p class="text-xl font-bold text-white" id="sector-value">Banking</p><p id="sector-label" class="text-[11px] text-slate-500 mt-1">experiencia sectorial</p></div>
+        </div>
+      </aside>
+    </section>
 
-    <!-- Main Wrapper -->
-    <main class="max-w-5xl mx-auto px-6 pt-12 pb-24 space-y-20">
+    <section id="skills">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+        <div><p class="eyebrow mb-3" id="skills-kicker">Stack tecnológico</p><div class="section-heading mb-0"><h2 id="lbl-skills">Áreas de especialización</h2></div></div>
+        <p id="skills-description" class="text-xs sm:text-sm text-slate-500 max-w-md leading-6">Tecnologías, herramientas y prácticas organizadas por dominio profesional.</p>
+      </div>
+      <div id="container-skills" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
 
-        <!-- Hero / Profile Section -->
-        <section id="about" class="flex flex-col md:flex-row items-center gap-10 md:gap-14 pt-6">
-            <!-- Profile Avatar with Animated Glow -->
-            <div class="relative group shrink-0">
-                <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 rounded-full blur-md opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-                <img id="profile-img" src="" alt="Angel Miranda" class="relative w-44 h-44 md:w-52 md:h-52 rounded-full object-cover border-2 border-slate-800 shadow-2xl bg-slate-900">
-            </div>
-            
-            <div class="flex-1 text-center md:text-left space-y-4">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold">
-                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                    <span id="profile-status">Disponible para proyectos</span>
-                </div>
-                
-                <h1 id="profile-name" class="text-4xl sm:text-5xl font-black text-white tracking-tight"></h1>
-                <p id="profile-title" class="text-xl md:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"></p>
-                <p id="profile-summary" class="text-slate-400 leading-relaxed text-sm sm:text-base font-normal max-w-2xl text-justify"></p>
+    <section id="experience">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div><p class="eyebrow mb-3" id="experience-kicker">Trayectoria profesional</p><div class="section-heading mb-0"><h2 id="lbl-experience">Experiencia</h2></div></div>
+        <p id="experience-description" class="text-xs sm:text-sm text-slate-500 max-w-md leading-6">Experiencia en desarrollo de plataformas empresariales, banca y soluciones digitales.</p>
+      </div>
+      <div id="container-experience" class="ml-3 sm:ml-4 pl-6 sm:pl-8 border-l border-slate-700/70 space-y-5"></div>
+    </section>
 
-                <!-- Contact Pills -->
-                <div id="profile-contact" class="flex flex-wrap justify-center md:justify-start gap-2.5 pt-2"></div>
-            </div>
-        </section>
+    <section id="education" class="grid lg:grid-cols-2 gap-12">
+      <div>
+        <p class="eyebrow mb-3" id="education-kicker">Formación académica</p><div class="section-heading"><h2 id="lbl-education">Educación</h2></div>
+        <div id="container-education" class="space-y-3"></div>
+      </div>
+      <div>
+        <p class="eyebrow mb-3" id="languages-kicker">Comunicación</p><div class="section-heading"><h2 id="lbl-languages">Idiomas</h2></div>
+        <div id="container-languages" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
 
-        <!-- Skills Section -->
-        <section id="skills" class="space-y-6">
-            <div class="flex items-center gap-3">
-                <div class="h-8 w-1 bg-cyan-500 rounded-full"></div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight" id="lbl-skills">Habilidades Técnicas</h2>
-            </div>
+  <footer class="border-t border-slate-800/70 py-8 text-center text-[11px] text-slate-600"><span id="footer-text">© Angel Miranda · Portfolio profesional</span></footer>
 
-            <div id="container-skills" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="space-y-8">
-            <div class="flex items-center gap-3">
-                <div class="h-8 w-1 bg-cyan-500 rounded-full"></div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight" id="lbl-experience">Experiencia Laboral</h2>
-            </div>
-
-            <div id="container-experience" class="space-y-6 relative border-l-2 border-slate-800/80 ml-3 sm:ml-4 pl-6 sm:pl-8"></div>
-        </section>
-
-        <!-- Education & Languages Grid -->
-        <section id="education" class="grid md:grid-cols-2 gap-10 pt-4">
-            <!-- Education Column -->
-            <div class="space-y-6">
-                <div class="flex items-center gap-3">
-                    <div class="h-8 w-1 bg-cyan-500 rounded-full"></div>
-                    <h2 class="text-2xl font-extrabold text-white tracking-tight" id="lbl-education">Educación</h2>
-                </div>
-                <div id="container-education" class="space-y-4"></div>
-            </div>
-
-            <!-- Languages Column -->
-            <div class="space-y-6">
-                <div class="flex items-center gap-3">
-                    <div class="h-8 w-1 bg-cyan-500 rounded-full"></div>
-                    <h2 class="text-2xl font-extrabold text-white tracking-tight" id="lbl-languages">Idiomas</h2>
-                </div>
-                <div id="container-languages" class="space-y-4"></div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer Minimal -->
-    <footer class="border-t border-slate-800/80 bg-slate-950/80 backdrop-blur-md py-8 text-center text-xs text-slate-500">
-        <p>&copy; Angel Miranda &bull; Digital Portfolio</p>
-    </footer>
-
-    <!-- SCRIPT CENTRAL DE DATOS Y RENDERIZADO DINÁMICO -->
-    <script>
-        // OBJETO DE DATOS PROFESIONAL
-        const resumeData = {
+  <script>
+    // ============================================================
+    // DATOS EDITABLES: actualiza este objeto para mantener el CV.
+    // El diseño y las funciones de renderizado están separados.
+    // ============================================================
+    const resumeData = {
             profile: {
                 name: "Angel Miranda",
                 image: "./profile.jpg",
-                location: "Madrid, España",
+                location: "Alcorcón, Madrid, España",
                 email: "jamiranda.pro@gmail.com",
                 phone: "+34 624516766",
                 linkedin: "https://www.linkedin.com/in/jamirandapro/",
@@ -138,112 +172,93 @@
                     en: "Results-oriented Systems Engineer with a proven track record of solving complex technical challenges in banking and enterprise software. Specialized in microservices architecture, API integrations, and high-performance Full Stack development."
                 },
 				summary: {
-					es: "Ingeniero de Sistemas y desarrollador de software con más de 12 años de experiencia en desarrollo, arquitectura y liderazgo técnico de soluciones empresariales y sistemas financieros críticos. Amplia trayectoria en el sector bancario, participando en el diseño y evolución de plataformas de banca empresarial y personal, sistemas core, plataformas de integración, microservicios y soluciones de transferencias interbancarias (ACH). Experiencia de extremo a extremo en análisis, arquitectura, desarrollo, integración, implementación y soporte de sistemas de alta disponibilidad, combinando tecnologías modernas como C#/.NET, SQL Server, React y Node.js con entornos legacy como IBM i/AS400, RPG y DB2. Orientado a la resolución de problemas complejos, modernización tecnológica, calidad de software y liderazgo de equipos de desarrollo.",
-					en: "Systems Engineer and software developer with 12+ years of experience in software development, architecture, and technical leadership of enterprise solutions and mission-critical financial systems. Extensive banking industry experience, contributing to the design and evolution of Corporate and Personal Banking platforms, core banking systems, integration platforms, microservices, and interbank transfer (ACH) solutions. End-to-end experience across requirements analysis, architecture, development, integration, deployment, and production support for high-availability systems, combining modern technologies such as C#/.NET, SQL Server, React, and Node.js with legacy environments including IBM i/AS400, RPG, and DB2. Strong focus on solving complex technical challenges, technology modernization, software quality, and technical team leadership."
-				}
+                    es: "Ingeniero de Sistemas y desarrollador de software con más de 12 años de experiencia en desarrollo, arquitectura y liderazgo técnico de soluciones empresariales y sistemas financieros críticos. Especializado en plataformas bancarias, sistemas core, microservicios, APIs e integración de transferencias interbancarias. Experiencia de extremo a extremo en análisis, diseño de arquitectura, desarrollo, integración, despliegue y soporte de sistemas de alta disponibilidad. Combino tecnologías modernas como C#/.NET, Java, React, Node.js y AWS con entornos empresariales y legacy como IBM i/AS400, RPG y DB2. Enfoque en calidad de software, modernización tecnológica, resolución de problemas complejos y coordinación de equipos.",
+                    en: "Systems Engineer and software developer with 12+ years of experience in the development, architecture, and technical leadership of enterprise solutions and mission-critical financial systems. Specialized in banking platforms, core systems, microservices, APIs, and interbank transfer integrations. End-to-end experience in requirements analysis, solution architecture, development, integration, deployment, and production support for high-availability systems. Combining modern technologies such as C#/.NET, Java, React, Node.js, and AWS with enterprise and legacy environments including IBM i/AS400, RPG, and DB2. Focused on software quality, technology modernization, complex problem-solving, and team coordination."
+                }
 
             },
             skills: [
-						// Frontend
-						{ name: "React / Next.js / Redux", category: "Frontend" },
-						{ name: "Angular / Meteor", category: "Frontend" },
-						{ name: "JavaScript / TypeScript / HTML5 / CSS3", category: "Frontend" },
-
-						// Backend
-						{ name: "C# / ASP.NET / .NET / .NET Core", category: "Backend" },
-						{ name: "Node.js", category: "Backend" },
-						{ name: "Java", category: "Backend" },
-						{ name: "Laravel / Filament", category: "Backend" },
-
-						// APIs & Integration
-						{ name: "REST APIs / SOAP / WSDL", category: "APIs & Integration" },
-						{ name: "API Integration / Enterprise Integration", category: "APIs & Integration" },
-						{ name: "Microservices / Distributed Systems", category: "APIs & Integration" },
-
-						// Architecture
-						{ name: "Software Architecture / Solution Design", category: "Architecture" },
-						{ name: "DDD / SOLID / Clean Architecture", category: "Architecture" },
-						{ name: "Integration Architecture", category: "Architecture" },
-
-						// Databases
-						{ name: "SQL Server / MySQL / MongoDB", category: "Database" },
-						{ name: "IBM i / DB2", category: "Database" },
-						{ name: "Stored Procedures / Database Optimization", category: "Database" },
-
-						// Legacy & Enterprise
-						{ name: "AS/400 / RPG Free", category: "Legacy & Enterprise" },
-						{ name: "GeneXus EV2 / EV3 / 15 / 16", category: "Legacy & Enterprise" },
-						{ name: "Legacy Systems Modernization", category: "Legacy & Enterprise" },
-
-						// Cloud & DevOps
-						{ name: "AWS", category: "Cloud & DevOps" },
-						{ name: "Azure DevOps", category: "Cloud & DevOps" },
-						{ name: "CI/CD / Continuous Integration & Delivery", category: "Cloud & DevOps" },
-						{ name: "Git / GitHub", category: "Cloud & DevOps" },
-						{ name: "IIS", category: "Cloud & DevOps" },
-						{ name: "Terraform", category: "Cloud & DevOps" },
-
-						// Engineering Practices
-						{ name: "Object-Oriented Programming (OOP)", category: "Engineering Practices" },
-						{ name: "TDD / Unit Testing", category: "Engineering Practices" },
-						{ name: "Clean Code", category: "Engineering Practices" },
-						{ name: "SOLID Principles", category: "Engineering Practices" },
-
-						// Leadership & Delivery
-						{ name: "Technical Leadership", category: "Leadership & Delivery" },
-						{ name: "Agile / Scrum", category: "Leadership & Delivery" },
-						{ name: "Team Coordination", category: "Leadership & Delivery" },
-						{ name: "Mentoring / Knowledge Transfer", category: "Leadership & Delivery" },
-
-						// Banking & Financial Systems
-						{ name: "Core Banking Systems", category: "Banking & Financial Systems" },
-						{ name: "ACH / Interbank Transfers", category: "Banking & Financial Systems" },
-						{ name: "Banking Platforms & Integrations", category: "Banking & Financial Systems" }
-					],
+                { name: "C# · .NET Framework 4.7/4.8 · .NET Core 3 · .NET 6+", category: "Backend & Frameworks" },
+                { name: "ASP.NET MVC · Web API · WCF · Entity Framework Core", category: "Backend & Frameworks" },
+                { name: "Java · Microservices · DDD · N-Layer", category: "Backend & Frameworks" },
+                { name: "Node.js · Express · BFF · npm", category: "Backend & Frameworks" },
+                { name: "PHP · Laravel 12 · Filament 5 · Eloquent ORM · Blade", category: "Backend & Frameworks" },
+                { name: "React · Next.js · Redux Toolkit · React Hooks", category: "Frontend" },
+                { name: "Angular · AngularJS · Vue 3 · Meteor.js", category: "Frontend" },
+                { name: "JavaScript · TypeScript · HTML5 · CSS3 · Ajax · JSON · XML", category: "Frontend" },
+                { name: "Tailwind CSS · Material UI · jQuery Mobile · PhoneGap", category: "Frontend & Mobile" },
+                { name: "Android · Hybrid Mobile Development", category: "Frontend & Mobile" },
+                { name: "REST APIs · RESTful · SOAP · WSDL · Swagger", category: "APIs & Integration" },
+                { name: "Microservices · SOA · Distributed Systems · BFF", category: "APIs & Integration" },
+                { name: "RabbitMQ · WCF · API Gateway · AWS Lambda", category: "APIs & Integration" },
+                { name: "DDD · CQRS · MVC · N-Layer · Design Patterns", category: "Architecture & Engineering" },
+                { name: "Clean Architecture · Clean Code · SOLID · OOP", category: "Architecture & Engineering" },
+                { name: "TDD · Unit Testing · Software Lifecycle · Code Quality", category: "Architecture & Engineering" },
+                { name: "SQL Server 2019/2022 · MySQL 8.4 · Aurora MySQL", category: "Databases & Data" },
+                { name: "MariaDB · PostgreSQL · MongoDB · IBM DB2", category: "Databases & Data" },
+                { name: "Entity Framework Core · Eloquent · SQL · Stored Procedures", category: "Databases & Data" },
+                { name: "IBM i / AS400 · RPG Free · CL · Jobs", category: "Legacy & Enterprise" },
+                { name: "GeneXus X Evolution 2/3 · GeneXus 15/16", category: "Legacy & Enterprise" },
+                { name: "Core Banking · Corporate & Personal Banking · ACH", category: "Banking & Financial Platforms" },
+                { name: "Interbank Transfers · Banking Integrations · SOFÍA · CYBERBANK", category: "Banking & Financial Platforms" },
+                { name: "AWS · Lightsail · Lambda · API Gateway · CloudWatch", category: "Cloud, DevOps & Tools" },
+                { name: "Terraform (IaC) · Docker · IIS · Laravel Forge", category: "Cloud, DevOps & Tools" },
+                { name: "Azure DevOps · Bitbucket Pipelines · GitHub · CI/CD", category: "Cloud, DevOps & Tools" },
+                { name: "Claude AI · Jira · ClickUp · Draw.io · Zello", category: "Cloud, DevOps & Tools" },
+                { name: "Technical Leadership · Team Coordination · Mentoring", category: "Leadership & Delivery" },
+                { name: "Agile · Scrum · Requirements Analysis · Knowledge Transfer", category: "Leadership & Delivery" }
+            ],
             experience: [
+                {
+                    role: { es: "Senior Full Stack Developer", en: "Senior Full Stack Developer" },
+                    company: "SoftAlgoRythm",
+					date: {
+						es: "01/09/2024 - Actualidad",
+						en: "01/09/2024 - Present"
+					},
+                    location: "Tegucigalpa, Honduras · Remoto",
+                    bullets: {
+                        es: [
+                            "Diseñé y desarrollé una plataforma SaaS multi-tenant para la gestión de procesos y operaciones de Clínica Óptica Familiar, participando en la arquitectura, desarrollo y despliegue integral de la solución.",
+                            "Desarrollé el frontend con Next.js, React Hooks, Redux Toolkit, Node.js, Express como Backend for Frontend (BFF), HTML5 y Tailwind CSS.",
+                            "Diseñé e implementé servicios backend y APIs serverless con AWS Lambda y C# .NET 10, aplicando DDD, CQRS y Clean Code.",
+                            "Implementé acceso y persistencia de datos mediante Entity Framework Core, SQL y procedimientos almacenados sobre MySQL 8.4.7 y Amazon Aurora MySQL.",
+                            "Diseñé y documenté APIs REST con Swagger para facilitar su integración y mantenimiento.",
+                            "Definí y gestioné infraestructura AWS mediante Terraform (IaC), incluyendo API Gateway, AWS Lambda, CloudWatch y Amazon Aurora RDS.",
+                            "Configuré el alojamiento y despliegue del frontend en AWS Lightsail con Bitnami."
+                        ],
+                        en: [
+                            "Designed and developed a multi-tenant SaaS platform for Clínica Óptica Familiar's business processes and operations, contributing to the solution's architecture, development, and deployment.",
+                            "Built the frontend with Next.js, React Hooks, Redux Toolkit, Node.js, Express as a Backend for Frontend (BFF), HTML5, and Tailwind CSS.",
+                            "Designed and implemented serverless backend services and APIs with AWS Lambda and C# .NET 10, applying DDD, CQRS, and Clean Code.",
+                            "Implemented data access and persistence with Entity Framework Core, SQL, and stored procedures on MySQL 8.4.7 and Amazon Aurora MySQL.",
+                            "Designed and documented REST APIs with Swagger to facilitate integration and maintenance.",
+                            "Defined and managed AWS infrastructure using Terraform (IaC), including API Gateway, AWS Lambda, CloudWatch, and Amazon Aurora RDS.",
+                            "Configured frontend hosting and deployment on AWS Lightsail with Bitnami."
+                        ]
+                    }
+                },
 				{
 					role: { es: "Senior Developer", en: "Senior Developer" },
 					company: "ANDES DEVELOPMENT",
-					date: "01/04/2026 - 31/07/2026",
-					location: "Tegucigalpa, Honduras",
+                    date: "01/04/2026 - 31/07/2026",
+                    location: "Madrid, España · Remoto",
 					bullets: {
 						es: [
 							"Responsable del desarrollo end-to-end de soluciones web para el sector bancario, desde la definición de requerimientos hasta la implementación de las plataformas y sus paneles administrativos.",
 							"Desarrollé para Banco Davivienda una plataforma de trivias y quiniela mundialista, compuesta por un sitio web público y un panel administrativo para la gestión integral de la plataforma.",
-							"Implementé el backend, lógica de negocio y panel administrativo utilizando Laravel 12 y Filament 5, con PostgreSQL como motor de base de datos.",
+							 "Implementé el backend, la lógica de negocio y el panel administrativo con Laravel 12, Vue 3, Filament 5, Eloquent ORM y Blade, utilizando PostgreSQL.",
+                            "Configuré el flujo de entrega y despliegue con Bitbucket CI/CD, ClickUp y Laravel Forge sobre AWS.",
 							"Desarrollé para Banco Atlántida una plataforma de locaciones con su respectivo panel administrativo para la gestión y actualización de información.",
 							"Apliqué un enfoque de desarrollo asistido por inteligencia artificial utilizando Claude, acelerando el proceso de implementación y resolución de problemas técnicos."
 						],
 						en: [
 							"Responsible for the end-to-end development of web solutions for the banking sector, from requirements definition through platform and administrative panel implementation.",
 							"Developed a trivia and World Cup prediction platform for Banco Davivienda, consisting of a public-facing website and an administrative panel for comprehensive platform management.",
-							"Implemented the backend, business logic, and administrative panel using Laravel 12 and Filament 5, with PostgreSQL as the database engine.",
+							 "Implemented the backend, business logic, and administration panel with Laravel 12, Vue 3, Filament 5, Eloquent ORM, and Blade, using PostgreSQL.",
+                            "Configured delivery and deployment workflows with Bitbucket CI/CD, ClickUp, and Laravel Forge on AWS.",
 							"Developed a locations platform for Banco Atlántida, including an administrative panel for managing and updating location information.",
 							"Applied an AI-assisted development approach using Claude, accelerating implementation and technical problem-solving throughout the development process."
-						]
-					}
-				},
-				{
-					role: { es: "Founder & Software Engineer", en: "Fundadora e Ingeniera de Software" },
-					company: "SoftAlgoRythm",
-					date: "01/09/2024 - Actual",
-					location: "Tegucigalpa, Honduras",
-					bullets: {
-						es: [
-							"Fundé y lidero SoftAlgoRythm, una empresa independiente de desarrollo de software enfocada en el diseño, desarrollo e implementación de aplicaciones web y soluciones empresariales personalizadas.",
-							"Gestiono el ciclo completo de desarrollo de software, incluyendo análisis de requerimientos, arquitectura de soluciones, desarrollo, diseño de bases de datos, pruebas, implementación y mantenimiento.",
-							"Diseño y desarrollo aplicaciones utilizando tecnologías como C#, .NET, SQL Server, React, Next.js, Laravel y AWS.",
-							"Proporciono consultoría técnica y desarrollo de soluciones adaptadas a los requerimientos específicos de cada cliente, desde la conceptualización hasta la puesta en producción.",
-							"Gestiono decisiones técnicas, planificación de proyectos, prioridades de desarrollo y evolución de los productos y servicios tecnológicos de la empresa.",
-							"Mantengo una participación activa y continua en la empresa, combinando su gestión y desarrollo con proyectos y compromisos profesionales."
-						],
-						en: [
-							"Founded and lead SoftAlgoRythm, an independent software development company focused on designing, developing, and delivering custom web and business applications.",
-							"Lead the end-to-end development lifecycle, including requirements analysis, solution architecture, development, database design, testing, deployment, and ongoing maintenance.",
-							"Design and develop scalable applications using modern technologies including C#, .NET, SQL Server, React, Next.js, Laravel, and AWS.",
-							"Provide technical consulting and software solutions tailored to client business requirements, from initial concept through production delivery.",
-							"Manage technical decisions, project planning, development priorities, and the evolution of the company's software products and services.",
-							"Maintain continuous involvement in the company while working on client projects and professional engagements, ensuring its ongoing technical and business development."
 						]
 					}
 				},
@@ -408,7 +423,7 @@
                 },
                 {
                     date: "2003 - 2006",
-                    title: { es: "Técnico en Computación y Bachiller", en: "Computer Technician & Diploma" },
+                    title: { es: "Técnico en Computación y Licenciado en Ciencias y Letras", en: "Computer Technician & High School Diploma" },
                     institution: "Instituto Marista la Inmaculada, Honduras"
                 }
             ],
@@ -424,126 +439,123 @@
             ]
         };
 
-        let currentLang = 'es';
+    // Metadatos de presentación de las categorías de skills.
+    // Añade aquí un icono si incorporas una categoría nueva.
+    const skillCategoryUI = {
+      "Backend & Frameworks": { icon: "fa-server", es: "Servicios, lógica de negocio y desarrollo backend", en: "Services, business logic and backend development" },
+      "Frontend": { icon: "fa-laptop-code", es: "Interfaces web y gestión de estado", en: "Web interfaces and state management" },
+      "Frontend & Mobile": { icon: "fa-mobile-screen-button", es: "Experiencia web adaptable y aplicaciones móviles", en: "Responsive web and mobile applications" },
+      "APIs & Integration": { icon: "fa-diagram-project", es: "Comunicación entre plataformas y sistemas distribuidos", en: "Platform communication and distributed systems" },
+      "Architecture & Engineering": { icon: "fa-cubes-stacked", es: "Diseño de soluciones, patrones y calidad de software", en: "Solution design, patterns and software quality" },
+      "Databases & Data": { icon: "fa-database", es: "Persistencia, consultas y optimización de datos", en: "Persistence, queries and data optimization" },
+      "Legacy & Enterprise": { icon: "fa-building-columns", es: "Plataformas empresariales y modernización legacy", en: "Enterprise platforms and legacy modernization" },
+      "Banking & Financial Platforms": { icon: "fa-landmark", es: "Conocimiento funcional de sistemas financieros", en: "Financial systems domain knowledge" },
+      "Cloud, DevOps & Tools": { icon: "fa-cloud", es: "Infraestructura, automatización y herramientas", en: "Infrastructure, automation and tooling" },
+      "Leadership & Delivery": { icon: "fa-people-group", es: "Coordinación técnica y entrega de proyectos", en: "Technical coordination and project delivery" }
+    };
 
-        // LÓGICA DE RENDERIZADO
-        function renderResume() {
-            // Textos dinámicos del Navbar
-            document.getElementById('nav-about').innerText = currentLang === 'es' ? 'Sobre mí' : 'About';
-            document.getElementById('nav-skills').innerText = currentLang === 'es' ? 'Habilidades' : 'Skills';
-            document.getElementById('nav-experience').innerText = currentLang === 'es' ? 'Experiencia' : 'Experience';
-            document.getElementById('nav-education').innerText = currentLang === 'es' ? 'Educación' : 'Education';
-            
-            // Títulos de Secciones
-            document.getElementById('lbl-skills').innerText = currentLang === 'es' ? 'Habilidades Técnicas' : 'Technical Skills';
-            document.getElementById('lbl-experience').innerText = currentLang === 'es' ? 'Experiencia Laboral' : 'Work Experience';
-            document.getElementById('lbl-education').innerText = currentLang === 'es' ? 'Educación' : 'Education';
-            document.getElementById('lbl-languages').innerText = currentLang === 'es' ? 'Idiomas' : 'Languages';
+    let currentLang = "es";
+    const $ = (id) => document.getElementById(id);
+    const safe = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
-            // Perfil
-            document.getElementById('profile-img').src = resumeData.profile.image;
-            document.getElementById('profile-status').innerText = resumeData.profile.status[currentLang];
-            document.getElementById('profile-name').innerText = resumeData.profile.name;
-            document.getElementById('profile-title').innerText = resumeData.profile.title[currentLang];
-            document.getElementById('profile-summary').innerText = resumeData.profile.summary[currentLang];
+    function renderStaticLabels() {
+      const es = currentLang === "es";
+      const labels = {
+        "nav-about": es ? "Perfil" : "Profile",
+        "nav-skills": es ? "Especialidades" : "Expertise",
+        "nav-experience": es ? "Experiencia" : "Experience",
+        "nav-education": es ? "Formación" : "Education",
+        "print-text": es ? "Descargar CV" : "Download CV",
+        "hero-kicker": es ? "Perfil profesional" : "Professional profile",
+        "highlight-label": es ? "Trayectoria" : "Career overview",
+        "years-label": es ? "años de experiencia profesional" : "years of professional experience",
+        "domains-label": es ? "competencias técnicas" : "technical competencies",
+        "sector-label": es ? "experiencia sectorial" : "industry experience",
+        "skills-kicker": es ? "Stack tecnológico" : "Technology stack",
+        "lbl-skills": es ? "Áreas de especialización" : "Areas of expertise",
+        "skills-description": es ? "Tecnologías, herramientas y prácticas organizadas por dominio profesional." : "Technologies, tools and practices organized by professional domain.",
+        "experience-kicker": es ? "Trayectoria profesional" : "Professional journey",
+        "lbl-experience": es ? "Experiencia" : "Experience",
+        "experience-description": es ? "Desarrollo de plataformas empresariales, banca y soluciones digitales." : "Enterprise platforms, banking and digital solutions development.",
+        "education-kicker": es ? "Formación académica" : "Academic background",
+        "lbl-education": es ? "Educación" : "Education",
+        "languages-kicker": es ? "Comunicación" : "Communication",
+        "lbl-languages": es ? "Idiomas" : "Languages",
+        "footer-text": es ? "© Angel Miranda · Portfolio profesional" : "© Angel Miranda · Professional portfolio"
+      };
+      Object.entries(labels).forEach(([id, value]) => { if ($(id)) $(id).textContent = value; });
+      $("lang-text").textContent = es ? "EN" : "ES";
+      $("sector-value").textContent = es ? "Banca" : "Banking";
+    }
 
-            // Contact Pills
-            document.getElementById('profile-contact').innerHTML = `
-                <span class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-slate-700 transition">
-					<i class="fa-solid fa-location-dot text-cyan-400"></i> 
-					${resumeData.profile.location}
-				</span>
-                <a href="mailto:${resumeData.profile.email}" class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition">
-					<i class="fa-solid fa-envelope text-cyan-400"></i> 
-					${resumeData.profile.email}
-				</a>
-				<a 
-					href="tel:${resumeData.profile.phone.replace(/\D/g, '')}"
-					class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-slate-700 transition"
-				>
-					<i class="fa-solid fa-phone text-cyan-400"></i> 
-					${resumeData.profile.phone}
-				</a>
-				<a 
-					href="https://wa.me/${resumeData.profile.phone.replace(/\D/g, '')}" 
-					target="_blank"
-					rel="noopener noreferrer"
-					class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-green-500/50 hover:text-green-400 transition"
-				>
-					<i class="fa-brands fa-whatsapp text-green-400"></i>
-					${resumeData.profile.phone}
-				</a>
-                <a href="${resumeData.profile.linkedin}" target="_blank" class="flex items-center gap-2 bg-slate-900/90 text-slate-300 px-3.5 py-1.5 rounded-xl border border-slate-800 text-xs font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition">
-					<i class="fa-brands fa-linkedin text-cyan-400"></i> 
-					LinkedIn
-				</a>
-            `;
+    function renderProfile() {
+      const p = resumeData.profile;
+      $("profile-img").src = p.image || "./profile.jpg";
+      $("profile-name").textContent = p.name;
+      $("profile-title").textContent = p.title[currentLang];
+      $("profile-location").textContent = p.location;
+      $("profile-status").textContent = p.status[currentLang];
+      $("profile-summary").textContent = p.summary[currentLang];
+      $("skill-count").textContent = resumeData.skills.length;
+      const phone = (p.phone || "").replace(/\D/g, "");
+      $("profile-contact").innerHTML = `
+        <a class="contact-link" href="mailto:${safe(p.email)}"><i class="fa-solid fa-envelope" style="color:var(--accent)"></i>${safe(p.email)}</a>
+        <a class="contact-link" href="tel:${phone}"><i class="fa-solid fa-phone" style="color:var(--accent)"></i>${safe(p.phone)}</a>
+        <a class="contact-link" href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp text-emerald-400"></i>WhatsApp</a>
+        <a class="contact-link" href="${safe(p.linkedin)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" style="color:var(--accent-2)"></i>LinkedIn</a>`;
+    }
 
-            // Skills Grid
-            document.getElementById('container-skills').innerHTML = resumeData.skills.map(skill => `
-                <div class="bg-slate-900/50 border border-slate-800/80 hover:border-cyan-500/40 p-3.5 rounded-xl transition duration-300 hover:-translate-y-1 group">
-                    <p class="text-xs font-bold text-slate-200 group-hover:text-cyan-400 transition">${skill.name}</p>
-                    <span class="text-[10px] text-slate-500 font-medium block mt-1">${skill.category}</span>
-                </div>
-            `).join('');
+    function renderSkills() {
+      const groups = resumeData.skills.reduce((acc, item) => {
+        (acc[item.category] ||= []).push(item.name);
+        return acc;
+      }, {});
+      $("container-skills").innerHTML = Object.entries(groups).map(([category, items], index) => {
+        const meta = skillCategoryUI[category] || { icon: "fa-code", es: category, en: category };
+        return `<article class="skill-card">
+          <div class="flex items-start justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="skill-icon shrink-0"><i class="fa-solid ${meta.icon}"></i></span>
+              <div class="min-w-0"><h3 class="font-bold text-[.93rem] text-white leading-snug">${safe(category)}</h3><p class="text-[10px] text-slate-500 mt-1">${safe(meta[currentLang] || category)}</p></div>
+            </div>
+            <span class="text-[10px] font-bold text-slate-500 border border-slate-700/70 rounded-full px-2 py-1">${String(items.length).padStart(2,"0")}</span>
+          </div>
+          <div class="flex flex-wrap gap-2">${items.map(item => `<span class="skill-tag">${safe(item)}</span>`).join("")}</div>
+        </article>`;
+      }).join("");
+    }
 
-            // Experience Timeline Card
-            document.getElementById('container-experience').innerHTML = resumeData.experience.map(job => `
-                <div class="relative group">
-                    <!-- Point Glow -->
-                    <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-slate-950 border-2 border-cyan-400 group-hover:bg-cyan-400 group-hover:shadow-[0_0_12px_rgba(6,182,212,0.8)] transition duration-300"></div>
-                    
-                    <div class="bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 p-6 rounded-2xl space-y-3 transition duration-300">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/60 pb-3">
-                            <div>
-                                <h3 class="text-lg font-bold text-white">${job.role[currentLang]}</h3>
-                                <p class="text-sm font-semibold text-cyan-400">${job.company}</p>
-                            </div>
-                            <div class="text-left sm:text-right">
-                                <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700/50">${job.date}</span>
-                                <p class="text-[11px] text-slate-500 mt-1">${job.location}</p>
-                            </div>
-                        </div>
+    function renderExperience() {
+      $("container-experience").innerHTML = resumeData.experience.map(job => `
+        <article class="job-card group">
+          <span class="job-dot"></span>
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 pb-5 border-b soft-rule">
+            <div><p class="eyebrow mb-2">${safe(job.company)}</p><h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white">${safe(job.role[currentLang])}</h3></div>
+            <div class="md:text-right shrink-0"><span class="inline-flex rounded-lg px-3 py-2 text-[11px] font-bold text-teal-200 border border-teal-400/20 bg-teal-400/5">${safe(typeof job.date === "object"? job.date[currentLang]: job.date)}</span><p class="text-[11px] text-slate-500 mt-2">${safe(job.location)}</p></div>
+          </div>
+          <ul class="mt-5 space-y-3">${job.bullets[currentLang].map(point => `<li class="flex gap-3 text-[13px] leading-6 text-slate-300"><i class="fa-solid fa-arrow-right-long mt-1.5 text-[10px] shrink-0" style="color:var(--accent)"></i><span>${safe(point)}</span></li>`).join("")}</ul>
+        </article>`).join("");
+    }
 
-                        <ul class="space-y-2 pt-1">
-                            ${job.bullets[currentLang].map(bullet => `
-                                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    <i class="fa-solid fa-angle-right text-cyan-500 text-xs mt-1 shrink-0"></i>
-                                    <span>${bullet}</span>
-                                </li>
-                            `).join('')}
-                        </ul>
-                    </div>
-                </div>
-            `).join('');
+    function renderEducation() {
+      $("container-education").innerHTML = resumeData.education.map(edu => `
+        <article class="surface rounded-2xl p-5"><p class="eyebrow mb-2">${safe(edu.date)}</p><h3 class="font-bold text-white">${safe(edu.title[currentLang])}</h3><p class="text-xs text-slate-400 mt-2 leading-5">${safe(edu.institution)}</p></article>`).join("");
+      $("container-languages").innerHTML = resumeData.languages.map(lang => `
+        <article class="surface rounded-2xl p-5 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="skill-icon"><i class="fa-solid fa-language"></i></span><span class="font-bold text-white text-sm">${safe(lang.name[currentLang])}</span></div><span class="text-xs font-semibold text-teal-200 rounded-full px-3 py-1.5 bg-teal-400/10 border border-teal-400/20">${safe(lang.level[currentLang])}</span></article>`).join("");
+    }
 
-            // Education
-            document.getElementById('container-education').innerHTML = resumeData.education.map(edu => `
-                <div class="bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 p-5 rounded-2xl space-y-1.5 transition">
-                    <span class="text-xs font-bold text-cyan-400">${edu.date}</span>
-                    <h3 class="text-base font-bold text-white">${edu.title[currentLang]}</h3>
-                    <p class="text-xs text-slate-400">${edu.institution}</p>
-                </div>
-            `).join('');
-
-            // Languages
-            document.getElementById('container-languages').innerHTML = resumeData.languages.map(lang => `
-                <div class="bg-slate-900/40 border border-slate-800/80 hover:border-slate-700 p-5 rounded-2xl flex justify-between items-center transition">
-                    <span class="font-bold text-white text-sm">${lang.name[currentLang]}</span>
-                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">${lang.level[currentLang]}</span>
-                </div>
-            `).join('');
-        }
-
-        // Alternar Idioma
-        function toggleLanguage() {
-            currentLang = currentLang === 'es' ? 'en' : 'es';
-            document.getElementById('lang-text').innerText = currentLang === 'es' ? 'EN' : 'ES';
-            renderResume();
-        }
-
-        // Carga Inicial
-        document.addEventListener('DOMContentLoaded', renderResume);
-    </script>
+    function renderResume() {
+      renderStaticLabels();
+      renderProfile();
+      renderSkills();
+      renderExperience();
+      renderEducation();
+    }
+    function toggleLanguage() {
+      currentLang = currentLang === "es" ? "en" : "es";
+      renderResume();
+    }
+    document.addEventListener("DOMContentLoaded", renderResume);
+  </script>
 </body>
 </html>
